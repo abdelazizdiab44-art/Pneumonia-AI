@@ -1,0 +1,9 @@
+{
+  "name": "pneumonia-detection",
+  "private": true,
+  "scripts": { "build": "node scripts/build-web.mjs" },
+  "dependencies": {
+    "@litertjs/core": "2.6.0",
+    "esbuild": "0.28.2"
+  }
+}

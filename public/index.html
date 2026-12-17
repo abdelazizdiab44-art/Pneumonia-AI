@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pneumonia Detection</title>
+<link rel="stylesheet" href="style.css">
+<script src="web-model.js" defer></script>
+<script src="app.js" defer></script>
+
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#project"><span class="brand-mark" aria-hidden="true">+</span><span data-i18n="title">Pneumonia Detection</span></a>
+    
+    <div class="nav-actions">
+      <div class="nav-links"><a href="#analysis" data-i18n="analyze">Analyze an X-ray</a></div>
+      <div class="language" aria-label="Language / اللغة">
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ar" lang="ar" aria-pressed="false">العربية</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <section id="project" class="wrap hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow" data-i18n="project">About the project</p>
+      <h1 id="title"><span data-i18n="name">Pneumonia</span><br><em data-i18n="detection">Detection</em></h1>
+      <p class="intro" data-i18n="intro">This project uses a trained model to classify lung X-rays into Normal and Pneumonia. The results show the model’s score and how it was classified.</p>
+      <a class="button primary" id="start" href="#analysis" data-i18n="analyze">Analyze an X-ray</a>
+    </div>
+    <div class="art"><img class="lungs" src="lungs.webp" data-alt="artAlt" alt="Anatomical illustration of lungs expanding and contracting"><span class="art-caption" data-i18n="art">Lung illustration</span></div>
+  </section>
+  <section id="analysis" class="analysis" aria-labelledby="analysis-heading">
+    <div class="wrap">
+      <div class="section-head"><h2 id="analysis-heading" tabindex="-1" data-i18n="analyze">Analyze an X-ray</h2><p data-i18n="subtitle">Upload an image to preview it, or try an example to see how the results appear.</p></div>
+      <div class="model-panel panel" id="model-panel" hidden>
+        <div><strong data-i18n="model">Trained model</strong><p id="model-status" role="status">Select the .keras file exported from your notebook.</p></div>
+        <input id="model-picker" type="file" accept=".keras" hidden>
+        <button id="model-button" type="button" class="button secondary" data-i18n="modelFile">Choose a Keras model</button>
+      </div>
+      <div class="grid">
+        <article class="panel" aria-labelledby="upload-heading">
+          <h3 id="upload-heading" data-i18n="upload">Upload an X-ray</h3>
+          <div id="drop" class="drop">
+            <div id="upload-placeholder"><span class="plus" aria-hidden="true">+</span><strong data-i18n="drop">Drop your X-ray image here</strong><p>JPG · PNG · BMP</p><button type="button" id="choose" class="button secondary" data-pick data-i18n="choose">Choose an image</button></div>
+            <img id="preview" alt="Preview of your selected X-ray" data-alt="previewAlt" hidden>
+            <div id="sample-preview" hidden><span class="plus" aria-hidden="true">✓</span><strong data-i18n="exampleReady">Example ready</strong><p data-i18n="preset">This example uses a preset score.</p></div>
+          </div>
+          <input type="file" id="file" accept=".jpg,.jpeg,.png,.bmp,image/jpeg,image/png,image/bmp" hidden>
+          <p id="file-info" class="file-info" role="status"></p>
+          <div class="upload-actions"><button type="button" class="button secondary" data-pick id="replace" hidden data-i18n="change">Change image</button><button type="button" class="button secondary" id="sample" data-i18n="example">Try an example</button></div>
+          <div class="example-picker" id="examples" hidden><label for="scenario" data-i18n="exampleKind">Example classification</label><select id="scenario"><option value="pneumonia" data-i18n="pneumonia">Pneumonia</option><option value="normal" data-i18n="normal">Normal</option></select></div>
+        </article>
+        <article class="panel result-panel" aria-labelledby="result-heading">
+          <h3 id="result-heading" data-i18n="results">Analysis results</h3>
+          <div id="result" class="result" aria-live="polite">
+            <small id="example-label" hidden data-i18n="exampleResult">Example result</small>
+            <strong id="classification">Waiting for an image</strong>
+            <p id="meaning">Try an example to see the classification and score.</p>
+            <div id="score-wrap" hidden><div class="score-line"><label for="score" data-i18n="score">Pneumonia score</label><bdi id="number"></bdi></div><meter id="score" min="0" max="1" value="0"></meter></div>
+          </div>
+          <div id="loading" aria-hidden="true" hidden></div>
+          <details id="detail" class="detail" hidden><summary data-i18n="scoreMeaning">What does the score mean?</summary><p data-i18n="cutoff">The model classifies an image as Pneumonia when its score is 0.50 or higher.</p></details>
+          <button class="button primary" id="run" type="button" disabled data-i18n="run">Analyze image</button>
+          <p class="educational" data-i18n="educational">For educational use only.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
