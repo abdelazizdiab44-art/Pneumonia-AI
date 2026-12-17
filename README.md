@@ -109,13 +109,4 @@ On the hosted website the image is processed entirely in the visitor's browser. 
 - The model only distinguishes Normal from Pneumonia. It does not detect other conditions and does not tell bacterial from viral pneumonia.
 - Performance depends on the training data. Images from different scanners, hospitals, ages or image qualities may give unreliable scores.
 - A high or low score is not a diagnosis.
-
----
-
-## نبذة بالعربي
-
-مشروع تعلّم عميق بيصنّف صور أشعة الصدر لفئتين: **طبيعية** أو **التهاب رئوي**. الموقع ثنائي اللغة (عربي / إنجليزي) والنموذج المدرّب بيشتغل **جوه المتصفح** نفسه، فالصورة بتفضل على جهازك ومبتتبعتش لأي سيرفر.
-
-- النموذج بياخد صورة 224×224 ويطلّع درجة بين 0 و1، ولو الدرجة 0.50 أو أعلى بيصنّفها التهاب رئوي.
-- فيه وضع محلي بيشغّل نموذج Keras الأصلي عن طريق سيرفر بايثون على جهازك.
-- المشروع **للاستخدام التعليمي فقط** وليس بديلًا عن تشخيص الطبيب.
+.
